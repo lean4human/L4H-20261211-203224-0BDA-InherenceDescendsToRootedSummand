@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203224-0BDA-InherenceDescendsToRootedSummand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ and $J$ be arbitrary finite simple graphs, and let $s,t\\in V(H)$ be roots, possibly coincident, with $d_H(s)\\le d_H(t)$. Form the disjoint union $H\\sqcup J$, keeping both roots in the copy of $H$. If $(H\\sqcup J,s,t)$ is inherent in the not necessarily induced sense, must $(H,s,t)$ be inherent?",
+          "title": "Does inherence descend to the rooted summand of a disjoint union?",
+          "value": "This implication determines whether adding components that contain neither root can make a two-rooted graph inherent. Together with Proposition Six dot Two, it would settle the stated equivalence."
+        },
+        "zh": {
+          "statement": "设 $H$ 和 $J$ 为任意有限简单图，取 $s,t\\in V(H)$ 为根，允许两根重合，并满足 $d_H(s)\\le d_H(t)$。作互不相交并 $H\\sqcup J$，两根都保留在 $H$ 一侧。若 $(H\\sqcup J,s,t)$ 在不必为诱导子图的意义下具有固有性，则 $(H,s,t)$ 是否必然具有固有性？",
+          "title": "互不相交并的固有性能否传递到含双根的部分？",
+          "value": "这个蕴含式判定添加不含根的分量能否使双根图获得固有性。结合命题六点二即可解决原文提出的等价命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Gurvich",
+          "Matjaž Krnc",
+          "Martin Milanič",
+          "Mikhail Vyalyi"
+        ],
+        "locator": "Section Six, Conjecture Six dot One, page twenty, and the discussion of its forward direction on page twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Gurvich, Krnc, Milanič and Vyalyi posed the equivalence. They proved that inherence is preserved when an unrooted graph is added in disjoint union in Proposition Six dot Two, adapting earlier work in the induced setting cited in their paper.",
+        "revision": "5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
+        "sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e"
+      },
+      "state": "preparing",
+      "target_digest": "1513a6ca5034969b37c2bd64a4a7ac1d6cae5676ccbbc872c96470f1fce34140"
+    }
+  }
 }
