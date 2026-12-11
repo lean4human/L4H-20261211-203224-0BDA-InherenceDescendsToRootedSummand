@@ -24,6 +24,30 @@
           "value": "这个蕴含式判定添加不含根的分量能否使双根图获得固有性。结合命题六点二即可解决原文提出的等价命题。"
         }
       },
+      "review": {
+        "boundary_cases": "原图须有顶点容纳两个根，两根可以重合或根度数相等，附加图允许无顶点。空宿主允许出现。没有合格的扩张时，副本自动可避免。",
+        "correspondence": {
+          "conclusion": "原双根图同样具有固有性，其任意含底图副本的有限宿主中均存在一个可避免副本。",
+          "correspondence": "有限标号保留图、根、邻接和路径。和类型表示互不相交并，左注入转移两个根。副本像补集的诱导图上可达恰好表达闭合路径。",
+          "definitions": "第一节第二小节以保邻接单射表示副本，扩张的两个新端点各接对应根像。定义一点六与一点八分别规定所有扩张可闭合及每个包含副本的宿主中存在可避免副本。",
+          "hypotheses": "原图和附加图任取有限无向简单图。原图的两根允许重合且度数不降。假定保留这两个根的互不相交并具有非必诱导意义下的固有性。",
+          "reviewer": "site-review-jqwJpvu8565yhuRJ8v5upqaLMVZzHvfYOHt_iIhhc8E",
+          "scope": "冻结目标覆盖原作者明确讨论的正向蕴含。原文明证的反向蕴含可与之合成完整的猜想六点一，两者共用本题号。",
+          "source_statement": "原文第六节第二十页的猜想六点一比较双根图与添加任意不相交图后的固有性，并在第二十一页明确写出从并图回到原图的待证方向。"
+        },
+        "dependencies": "目标使用 Mathlib 的简单图、图副本、关系生成简单图、度数、诱导子图及可达性。命题六点二用来核对等价式的已证方向。",
+        "domains": "图的顶点集用任意有限基数的标签集表示，宿主的基数独立变化。图均无向、无环且无重边。两根属于原图，附加图、原图和宿主均可不连通。",
+        "evidence": {
+          "audit_sha256": "b42d8e36cf00f34213af31c79e53a5f668bfc332d6278f8bc87784ce1fd57729",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2a229918deeb628ebbfd66996ad2ba4c70e59c74c83e8cccf36b31128294b26"
+        },
+        "nonvacuity": "以两端为根的单边路径提供实例。定理一点三给出其固有性，命题六点二说明与任何附加图的并图满足前件。每个图在自身宿主中有恒等副本。",
+        "preparer": "site-publication-5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
+        "reviewer": "site-review-jqwJpvu8565yhuRJ8v5upqaLMVZzHvfYOHt_iIhhc8E",
+        "source_sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e",
+        "target_digest": "1513a6ca5034969b37c2bd64a4a7ac1d6cae5676ccbbc872c96470f1fce34140"
+      },
       "source": {
         "authors": [
           "Vladimir Gurvich",
@@ -37,7 +61,7 @@
         "revision": "5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
         "sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1513a6ca5034969b37c2bd64a4a7ac1d6cae5676ccbbc872c96470f1fce34140"
     }
   }
