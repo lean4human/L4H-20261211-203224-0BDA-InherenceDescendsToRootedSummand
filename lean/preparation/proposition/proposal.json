@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs, including host graphs, are finite, simple, and undirected. The added graph $J$ may be empty, and graphs need not be connected.",
+      "id": "finite-graphs",
+      "lean_fragment": "∀ (n k : ℕ) (H : SimpleGraph (Fin n)) (J : SimpleGraph (Fin k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s,t\\in V(H)$ be roots, possibly coincident, with $d_H(s)\\le d_H(t)$.",
+      "id": "root-order",
+      "lean_fragment": "(s t : Fin n),\n    H.degree s ≤ H.degree t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the disjoint union $H\\sqcup J$, keeping both roots in the copy of $H$.",
+      "id": "disjoint-union",
+      "lean_fragment": "SimpleGraph.fromRel fun a b =>\n      match a, b with\n      | Sum.inl x, Sum.inl y => H.Adj x y\n      | Sum.inr x, Sum.inr y => J.Adj x y\n      | _, _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a two-rooted graph $(K,s,t)$ and a host $G$, a copy is an injection $f\\colon V(K)\\to V(G)$ that preserves adjacency, with roots $f(s)$ and $f(t)$.",
+      "id": "subgraph-copy",
+      "lean_fragment": "Nonempty (SimpleGraph.Copy H G) →\n        ∃ f : SimpleGraph.Copy H G,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An extension chooses distinct vertices $x,y\\in V(G)\\setminus f(V(K))$ with $x$ adjacent to $f(s)$ and $y$ adjacent to $f(t)$.",
+      "id": "extensions",
+      "lean_fragment": "∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n            x ≠ y → G.Adj (f s) x → G.Adj (f t) y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The extension is closable if an $x$–$y$ path in $G$ avoids every vertex of $f(V(K))$. The copy is avoidable if every extension is closable.",
+      "id": "closure-and-avoidability",
+      "lean_fragment": "∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n            x ≠ y → G.Adj (f s) x → G.Adj (f t) y →\n              (G.induce (Set.range f)ᶜ).Reachable ⟨x, hx⟩ ⟨y, hy⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rooted graph is inherent if every host containing a copy of $K$ contains an avoidable copy of $(K,s,t)$.",
+      "id": "inherence",
+      "lean_fragment": "∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n      Nonempty (SimpleGraph.Copy H G) →\n        ∃ f : SimpleGraph.Copy H G,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $(H\\sqcup J,s,t)$ is inherent in the not necessarily induced sense, must $(H,s,t)$ be inherent?",
+      "id": "forward-implication",
+      "lean_fragment": "H.degree s ≤ H.degree t →\n      inherent (disjointUnion H J) (Sum.inl s) (Sum.inl t) → inherent H s t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the remaining implication for finite simple graphs. It expresses inherence using adjacency-preserving injections and reachability outside the full copy, with both roots kept in the original summand.",
+      "credit": "Vladimir Gurvich, Matjaž Krnc, Martin Milanič and Mikhail Vyalyi posed the equivalence in Conjecture Six dot One of Non-induced inherent graphs. They proved the implication for adjoining a disjoint graph in Proposition Six dot Two, adapting their earlier argument for induced copies in Avoidability beyond paths.",
+      "motivation": "The conjecture asks whether adjoining a disjoint graph that carries neither root can make a two-rooted graph inherent. The authors proved that adjoining such a graph preserves inherence, so settling the implication considered here completes the equivalence.",
+      "statement": "Let $H$ and $J$ be arbitrary finite simple graphs, and let $s,t\\in V(H)$ be roots, possibly coincident, with $d_H(s)\\le d_H(t)$. Form the disjoint union $H\\sqcup J$, keeping both roots in the copy of $H$. If $(H\\sqcup J,s,t)$ is inherent in the not necessarily induced sense, must $(H,s,t)$ be inherent?",
+      "title": "Does inherence descend to the rooted summand of a disjoint union?"
+    },
+    "zh": {
+      "contribution": "Lean 目标准确陈述了有限简单图情形尚待解决的蕴含。目标用保邻接单射描述副本，用整个副本之外的可达性描述闭合，并将两根保留在原图一侧。",
+      "credit": "Vladimir Gurvich、Matjaž Krnc、Martin Milanič 和 Mikhail Vyalyi 在《Non-induced inherent graphs》的猜想六点一中提出该等价命题。他们在命题六点二中改写自己早先在《Avoidability beyond paths》中针对诱导情形的论证，证明了添加互不相交的图会保持固有性。",
+      "motivation": "这个猜想问，添加与原图互不相交且不含根的图，能否使一个双根图获得固有性。原作者已证明添加这样的图会保持固有性，因此解决这里的方向即可确定原文的等价命题。",
+      "statement": "设 $H$ 和 $J$ 为任意有限简单图，取 $s,t\\in V(H)$ 为根，允许两根重合，并满足 $d_H(s)\\le d_H(t)$。作互不相交并 $H\\sqcup J$，两根都保留在 $H$ 一侧。若 $(H\\sqcup J,s,t)$ 在不必为诱导子图的意义下具有固有性，则 $(H,s,t)$ 是否必然具有固有性？",
+      "title": "互不相交并的固有性能否传递到含双根的部分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203224-0BDA-InherenceDescendsToRootedSummand",
+  "review_scope": {
+    "boundary_cases": "原图须有顶点容纳两个根，两根可以重合或根度数相等，附加图允许无顶点。空宿主允许出现。没有合格的扩张时，副本自动可避免。",
+    "correspondence": {
+      "conclusion": "原双根图同样具有固有性，其任意含底图副本的有限宿主中均存在一个可避免副本。",
+      "correspondence": "有限标号保留图、根、邻接和路径。和类型表示互不相交并，左注入转移两个根。副本像补集的诱导图上可达恰好表达闭合路径。",
+      "definitions": "第一节第二小节以保邻接单射表示副本，扩张的两个新端点各接对应根像。定义一点六与一点八分别规定所有扩张可闭合及每个包含副本的宿主中存在可避免副本。",
+      "hypotheses": "原图和附加图任取有限无向简单图。原图的两根允许重合且度数不降。假定保留这两个根的互不相交并具有非必诱导意义下的固有性。",
+      "reviewer": "site-review-jqwJpvu8565yhuRJ8v5upqaLMVZzHvfYOHt_iIhhc8E",
+      "scope": "冻结目标覆盖原作者明确讨论的正向蕴含。原文明证的反向蕴含可与之合成完整的猜想六点一，两者共用本题号。",
+      "source_statement": "原文第六节第二十页的猜想六点一比较双根图与添加任意不相交图后的固有性，并在第二十一页明确写出从并图回到原图的待证方向。"
+    },
+    "dependencies": "目标使用 Mathlib 的简单图、图副本、关系生成简单图、度数、诱导子图及可达性。命题六点二用来核对等价式的已证方向。",
+    "domains": "图的顶点集用任意有限基数的标签集表示，宿主的基数独立变化。图均无向、无环且无重边。两根属于原图，附加图、原图和宿主均可不连通。",
+    "nonvacuity": "以两端为根的单边路径提供实例。定理一点三给出其固有性，命题六点二说明与任何附加图的并图满足前件。每个图在自身宿主中有恒等副本。",
+    "preparer": "site-publication-5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
+    "reviewer": "site-review-jqwJpvu8565yhuRJ8v5upqaLMVZzHvfYOHt_iIhhc8E",
+    "source_sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e",
+    "target_digest": "1513a6ca5034969b37c2bd64a4a7ac1d6cae5676ccbbc872c96470f1fce34140"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Martin Milanič",
+      "Mikhail Vyalyi"
+    ],
+    "locator": "Section Six, Conjecture Six dot One, page twenty, and the discussion of its forward direction on page twenty-one.",
+    "path": "README.md",
+    "prior_credit": "Gurvich, Krnc, Milanič and Vyalyi posed the equivalence. They proved that inherence is preserved when an unrooted graph is added in disjoint union in Proposition Six dot Two, adapting earlier work in the induced setting cited in their paper.",
+    "revision": "5f50420753a36868ae2e8fc2e03c59fcd4d2cfeb",
+    "sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e"
+  },
+  "source_digest": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e",
+  "sources": {
+    "README.md": {
+      "sha256": "94256c7850943aeb9393cd07723571e80e834e9dcfb7f99ba689845c6e8d7b6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let inherent {V : Type} (H : SimpleGraph V) (s t : V) : Prop :=\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n      Nonempty (SimpleGraph.Copy H G) →\n        ∃ f : SimpleGraph.Copy H G,\n          ∀ (x y : Fin m) (hx : x ∉ Set.range f) (hy : y ∉ Set.range f),\n            x ≠ y → G.Adj (f s) x → G.Adj (f t) y →\n              (G.induce (Set.range f)ᶜ).Reachable ⟨x, hx⟩ ⟨y, hy⟩\n  let disjointUnion {V W : Type} (H : SimpleGraph V) (J : SimpleGraph W) :\n      SimpleGraph (Sum V W) :=\n    SimpleGraph.fromRel fun a b =>\n      match a, b with\n      | Sum.inl x, Sum.inl y => H.Adj x y\n      | Sum.inr x, Sum.inr y => J.Adj x y\n      | _, _ => False\n  exact ∀ (n k : ℕ) (H : SimpleGraph (Fin n)) (J : SimpleGraph (Fin k)) (s t : Fin n),\n    H.degree s ≤ H.degree t →\n      inherent (disjointUnion H J) (Sum.inl s) (Sum.inl t) → inherent H s t\n",
+    "state": "preparing",
+    "target_digest": "1513a6ca5034969b37c2bd64a4a7ac1d6cae5676ccbbc872c96470f1fce34140"
+  },
+  "target_id": "proposition"
+}
